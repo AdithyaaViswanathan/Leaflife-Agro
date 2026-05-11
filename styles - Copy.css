@@ -1,0 +1,479 @@
+/* The LeaflLife Organics – theme from logo */
+:root {
+  --green-dark: #1E4E0A;
+  --green-forest: #2B620C;
+  --green-mid: #3D7F4C;
+  --green-lime: #6BBF46;
+  --green-light: #8DCC70;
+  --yellow: #F9C32B;
+  --yellow-orange: #F7B500;
+  --brown: #7D4F2E;
+  --brown-dark: #6B3E1F;
+  --white: #FFFFFF;
+  --off-white: #FBF9F5;
+  --shadow: rgba(30, 78, 10, 0.12);
+  --shadow-strong: rgba(30, 78, 10, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--green-dark);
+  background: var(--off-white);
+}
+
+/* Header */
+.header {
+  background: var(--white);
+  border-bottom: 2px solid var(--green-lime);
+  box-shadow: 0 2px 12px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--green-dark);
+}
+
+.logo-img {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  background: linear-gradient(180deg, var(--green-light) 0%, var(--green-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-tagline {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--brown);
+  font-weight: 500;
+  margin-left: -0.25rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: var(--green-forest);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  background: var(--green-lime);
+  color: var(--white);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--green-forest) 0%, var(--green-mid) 50%, var(--green-lime) 100%);
+  color: var(--white);
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.hero-tagline {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+/* Section common */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 0.35rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--brown);
+  margin: 0 0 2rem;
+  font-size: 0.95rem;
+}
+
+/* Products */
+.products {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(45, 98, 12, 0.12);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px var(--shadow-strong);
+}
+
+.product-image-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--green-mid);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--yellow);
+  color: var(--green-dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-forest);
+  font-size: 1.2rem;
+  margin: 1rem 1rem 0.25rem;
+}
+
+.product-teaser {
+  color: var(--brown);
+  font-size: 0.9rem;
+  margin: 0 1rem 0.75rem;
+  flex-grow: 1;
+}
+
+.btn-learn {
+  margin: 0 1rem 1rem;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(180deg, var(--green-lime), var(--green-forest));
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-learn:hover {
+  opacity: 0.95;
+  transform: scale(1.02);
+}
+
+/* History */
+.history {
+  background: linear-gradient(180deg, var(--white) 0%, rgba(125, 79, 46, 0.08) 100%);
+  padding: 3rem 1.5rem;
+  border-top: 2px solid var(--green-lime);
+}
+
+.history-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.history .section-title {
+  margin-bottom: 1.5rem;
+}
+
+.history-content p {
+  margin: 0 0 1.25rem;
+  color: var(--green-dark);
+  text-align: justify;
+}
+
+.history-content strong {
+  color: var(--green-forest);
+}
+
+/* Contact */
+.contact {
+  background: var(--white);
+  padding: 3rem 1.5rem;
+  border-top: 2px solid var(--green-lime);
+}
+
+.contact-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact .section-title {
+  margin-bottom: 0.35rem;
+}
+
+.contact .section-subtitle {
+  margin-bottom: 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-card {
+  background: var(--off-white);
+  border: 1px solid rgba(45, 98, 12, 0.15);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.contact-card:hover {
+  box-shadow: 0 4px 16px var(--shadow);
+  border-color: var(--green-lime);
+}
+
+.contact-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-forest);
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+
+.contact-card p {
+  margin: 0;
+  color: var(--green-dark);
+  line-height: 1.7;
+}
+
+.contact-card a {
+  color: var(--green-forest);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-card a:hover {
+  color: var(--green-lime);
+  text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+  background: var(--green-forest);
+  color: var(--white);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.footer-tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 78, 10, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 201;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal[hidden] {
+  display: flex !important;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal.is-open[hidden] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 16px;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px var(--shadow-strong);
+  border: 2px solid var(--green-lime);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--green-forest);
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: var(--green-dark);
+}
+
+.modal-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px 14px 0 0;
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-forest);
+  font-size: 1.5rem;
+  margin: 1rem 1.5rem 0.25rem;
+}
+
+.modal-body {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.modal-body h4 {
+  color: var(--green-mid);
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.modal-body ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.modal-body li {
+  margin-bottom: 0.35rem;
+}
+
+.modal-body p {
+  margin: 0 0 0.75rem;
+  color: var(--green-dark);
+}
+
+.modal-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo-tagline {
+    margin-left: 0;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
